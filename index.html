@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Board</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-[#0F2027] via-[#203A43] to-[#2C5364] text-white"
+  >
+    <header
+      class="flex justify-between items-center px-6 py-4 bg-white/10 backdrop-blur-xl"
+    >
+      <h1 class="text-xl font-semibold">Task Board</h1>
+      <button
+        onclick="openModal()"
+        class="bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-xl text-sm font-medium"
+      >
+        + Add Task
+      </button>
+    </header>
+
+    <section
+      class="h-[calc(100vh-80px)] grid grid-cols-1 md:grid-cols-3 gap-4 p-4"
+    >
+      <div
+        ondragover="allowDrop(event)"
+        ondrop="dropTask(event,'todo')"
+        class="bg-white/10 rounded-2xl p-4"
+      >
+        <h2 class="font-semibold mb-3">To Do</h2>
+        <div id="todo" class="space-y-3 min-h-[200px]"></div>
+      </div>
+      <div
+        ondragover="allowDrop(event)"
+        ondrop="dropTask(event,'pending')"
+        class="bg-white/10 rounded-2xl p-4"
+      >
+        <h2 class="font-semibold mb-3">Pending</h2>
+        <div id="pending" class="space-y-3 min-h-[200px]"></div>
+      </div>
+      <div
+        ondragover="allowDrop(event)"
+        ondrop="dropTask(event,'complete')"
+        class="bg-white/10 rounded-2xl p-4"
+      >
+        <h2 class="font-semibold mb-3">Completed</h2>
+        <div id="complete" class="space-y-3 min-h-[200px]"></div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black/50 hidden items-center justify-center"
+    >
+      <div class="bg-[#1f3b45] p-6 rounded-2xl w-[90%] max-w-sm">
+        <h3 id="modalTitle" class="font-semibold mb-4">Add Task</h3>
+        <input
+          id="titleInput"
+          type="text"
+          placeholder="Task Title"
+          class="w-full px-4 py-2 rounded-xl bg-white/20 outline-none mb-3"
+        />
+        <textarea
+          id="descInput"
+          placeholder="Task Description"
+          class="w-full px-4 py-2 rounded-xl bg-white/20 outline-none mb-4"
+        ></textarea>
+        <div class="flex justify-end gap-2">
+          <button
+            onclick="closeModal()"
+            class="px-4 py-2 rounded-xl bg-gray-500"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="saveTask()"
+            class="px-4 py-2 rounded-xl bg-emerald-500"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
